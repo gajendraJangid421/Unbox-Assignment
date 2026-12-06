@@ -1,3 +1,4 @@
+require("tsx/cjs");
 require("node:process").loadEnvFile();
 
 const { featureFiles } = require("./src/runner/runner.ts");
