@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.playwright/
+.playwright-cli/
+allure-results/
+allure-report/
+playwright-report/
+test-results/

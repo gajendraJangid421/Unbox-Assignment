@@ -1,0 +1,27 @@
+{
+  "name": "unbox-assignment",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "clean": "node -e \"const fs=require('node:fs'); for (const path of ['allure-results','allure-report','playwright-report','test-results','.playwright-cli','.playwright']) fs.rmSync(path,{recursive:true,force:true})\"",
+    "clean:results": "node -e \"require('node:fs').rmSync('allure-results', { recursive: true, force: true })\"",
+    "pretest": "npm run clean:results",
+    "test": "cucumber-js",
+    "posttest": "npm run report:generate",
+    "pretest:tags": "npm run clean:results",
+    "test:tags": "cucumber-js --tags",
+    "report:generate": "allure generate allure-results --clean -o allure-report && node -e \"require('node:fs').rmSync('allure-results', { recursive: true, force: true })\"",
+    "report:open": "allure open allure-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.3.0",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^22.13.4",
+    "allure-commandline": "^2.46.2",
+    "allure-cucumberjs": "^3.16.0",
+    "playwright": "^1.65.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  }
+}
